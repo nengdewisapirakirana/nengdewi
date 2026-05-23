@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nengdewi Sapirakirana</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#fff8fc;
+      color:#2b1d2f;
+      font-family:'Poppins',sans-serif;
+      overflow-x:hidden;
+    }
+
+    /* BACKGROUND */
+
+    .bg1{
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:#ff9ecf;
+      filter:blur(180px);
+      opacity:0.35;
+      top:-150px;
+      left:-150px;
+    }
+
+    .bg2{
+      position:absolute;
+      width:450px;
+      height:450px;
+      background:#d8b4fe;
+      filter:blur(180px);
+      opacity:0.35;
+      bottom:-150px;
+      right:-150px;
+    }
+
+    /* NAVBAR */
+
+    header{
+      width:100%;
+      padding:24px 9%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+
+      background:rgba(255,248,252,0.75);
+      backdrop-filter:blur(14px);
+
+      border-bottom:1px solid rgba(255,255,255,0.4);
+    }
+
+    .logo{
+      font-size:30px;
+      font-family:'DM Serif Display',serif;
+      color:#ec4899;
+      letter-spacing:2px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#2b1d2f;
+      margin-left:30px;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#ec4899;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      padding:160px 9% 100px;
+
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      align-items:center;
+      gap:80px;
+
+      position:relative;
+    }
+
+    .hero-text small{
+      display:inline-block;
+      padding:10px 22px;
+      background:#ffe4f1;
+      color:#ec4899;
+      border-radius:50px;
+      margin-bottom:25px;
+      font-size:14px;
+      font-weight:600;
+      letter-spacing:1px;
+    }
+
+    .hero-text h1{
+      font-size:90px;
+      line-height:1;
+      font-family:'DM Serif Display',serif;
+      margin-bottom:30px;
+      color:#2b1d2f;
+    }
+
+    .hero-text h1 span{
+      color:#ec4899;
+    }
+
+    .hero-text p{
+      color:#6d556f;
+      line-height:2.1;
+      font-size:19px;
+      max-width:650px;
+      margin-bottom:40px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:18px 42px;
+      background:linear-gradient(90deg,#ec4899,#d946ef);
+      color:white;
+      text-decoration:none;
+      border-radius:16px;
+      font-weight:600;
+      transition:0.3s;
+
+      box-shadow:
+      0 10px 30px rgba(236,72,153,0.25);
+    }
+
+    .btn:hover{
+      transform:translateY(-6px) scale(1.03);
+    }
+
+    /* RIGHT */
+
+    .hero-right{
+      display:flex;
+      justify-content:center;
+    }
+
+    .profile-box{
+      width:420px;
+      background:rgba(255,255,255,0.55);
+
+      border:1px solid rgba(255,255,255,0.6);
+
+      backdrop-filter:blur(18px);
+
+      border-radius:40px;
+      padding:45px;
+
+      box-shadow:
+      0 20px 50px rgba(0,0,0,0.08);
+
+      position:relative;
+      overflow:hidden;
+    }
+
+    .profile-box::before{
+      content:'';
+      position:absolute;
+      width:250px;
+      height:250px;
+      background:#fbcfe8;
+      border-radius:50%;
+      top:-80px;
+      right:-80px;
+    }
+
+    .circle{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#ec4899,#d946ef);
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      color:white;
+      font-size:32px;
+      font-weight:700;
+
+      margin-bottom:25px;
+
+      position:relative;
+      z-index:2;
+    }
+
+    .profile-box h2{
+      font-size:38px;
+      color:#2b1d2f;
+      margin-bottom:18px;
+      font-family:'DM Serif Display',serif;
+
+      position:relative;
+      z-index:2;
+    }
+
+    .profile-box p{
+      position:relative;
+      z-index:2;
+
+      color:#6d556f;
+      line-height:2;
+      margin-bottom:15px;
+      font-size:17px;
+    }
+
+    /* SECTION */
+
+    .section{
+      padding:120px 9%;
+      position:relative;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:80px;
+    }
+
+    .section-title h1{
+      font-size:75px;
+      font-family:'DM Serif Display',serif;
+      color:#ec4899;
+      margin-bottom:20px;
+    }
+
+    .section-title p{
+      max-width:760px;
+      margin:auto;
+      color:#6d556f;
+      line-height:2;
+      font-size:19px;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:white;
+      border-radius:35px;
+      padding:40px;
+
+      position:relative;
+      overflow:hidden;
+
+      transition:0.4s;
+
+      box-shadow:
+      0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .card:hover{
+      transform:translateY(-12px) rotate(-1deg);
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      width:140px;
+      height:140px;
+      background:#fce7f3;
+      border-radius:50%;
+      top:-50px;
+      right:-50px;
+    }
+
+    .card h2{
+      position:relative;
+      z-index:2;
+
+      color:#ec4899;
+      margin-bottom:18px;
+
+      font-size:34px;
+      font-family:'DM Serif Display',serif;
+    }
+
+    .card p{
+      position:relative;
+      z-index:2;
+
+      color:#6d556f;
+      line-height:2;
+      font-size:17px;
+    }
+
+    /* QUOTE */
+
+    .quote{
+      margin-top:80px;
+
+      background:linear-gradient(135deg,#ec4899,#d946ef);
+      padding:50px;
+      border-radius:40px;
+
+      text-align:center;
+      color:white;
+    }
+
+    .quote h2{
+      font-size:40px;
+      margin-bottom:20px;
+      font-family:'DM Serif Display',serif;
+    }
+
+    .quote p{
+      line-height:2;
+      font-size:18px;
+      max-width:700px;
+      margin:auto;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:40px;
+      text-align:center;
+      color:#7b5d7f;
+      font-size:14px;
+    }
+
+    @media(max-width:768px){
+
+      .hero{
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:55px;
+      }
+
+      .profile-box{
+        width:100%;
+      }
+
+      .section-title h1{
+        font-size:48px;
+      }
+
+      .quote h2{
+        font-size:30px;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <div class="bg1"></div>
+  <div class="bg2"></div>
+
+  <header>
+
+    <div class="logo">
+      NENGDEWI
+    </div>
+
+    <nav>
+      <a href="#">Beranda</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <small>SMK SANDIKTA • TEKNIK KOMPUTER & JARINGAN</small>
+
+      <h1>
+        Nengdewi <br>
+        <span>Sapirakirana</span>
+      </h1>
+
+      <p>
+        Selamat datang di website personal saya.
+        Website ini dibuat untuk memperkenalkan diri,
+        sekaligus menceritakan beberapa hal
+        yang sedang saya pelajari di jurusan TKJ.
+      </p>
+
+      <a href="#tentang" class="btn">
+        Jelajahi Website
+      </a>
+
+    </div>
+
+    <div class="hero-right">
+
+      <div class="profile-box">
+
+        <div class="circle">
+          TKJ
+        </div>
+
+        <h2>Halo Semuanya!</h2>
+
+        <p>
+          Saya adalah siswi SMK Sandikta
+          jurusan Teknik Komputer dan Jaringan.
+        </p>
+
+        <p>
+          Saat ini saya sedang mempelajari
+          Linux, networking, DNS Server,
+          Web Server, dan SSH.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SECTION -->
+
+  <section class="section" id="tentang">
+
+    <div class="section-title">
+
+      <h1>Yang Sedang Saya Pelajari</h1>
+
+      <p>
+        Di jurusan TKJ saya mulai mengenal
+        dunia jaringan komputer dan server,
+        serta mempelajari beberapa materi dasar
+        yang berhubungan dengan teknologi.
+      </p>
+
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <h2>Linux</h2>
+
+        <p>
+          Belajar menggunakan command terminal,
+          memahami dasar sistem Linux,
+          dan mengenal cara kerja server.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h2>Networking</h2>
+
+        <p>
+          Memahami dasar jaringan komputer,
+          koneksi antar perangkat,
+          dan konfigurasi jaringan sederhana.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h2>Server</h2>
+
+        <p>
+          Sedang mencoba memahami
+          DNS Server, Web Server,
+          dan SSH sebagai pembelajaran dasar.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="quote">
+
+      <h2>“Belajar sedikit demi sedikit tetap lebih baik daripada tidak mencoba sama sekali.”</h2>
+
+      <p>
+        Saya percaya bahwa setiap proses belajar
+        akan membawa pengalaman baru
+        dan membantu saya berkembang lebih baik lagi.
+      </p>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 • Website Personal Nengdewi Sapirakirana
+  </footer>
+
+</body>
+</html>
